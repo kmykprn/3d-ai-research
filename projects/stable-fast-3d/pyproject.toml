@@ -1,0 +1,46 @@
+[project]
+name = "stable-fast-3d"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch (==2.6.0)",
+    "torchvision (==0.21.0)",
+    "onnxruntime-gpu (==1.23.2)",
+    "einops (==0.7.0)",
+    "jaxtyping (==0.2.31)",
+    "omegaconf (==2.3.0)",
+    "transformers (==4.42.3)",
+    "open-clip-torch (==2.24.0)",
+    "trimesh (==4.4.1)",
+    "numpy (==1.26.4)",
+    "huggingface-hub (==0.23.4)",
+    "rembg[gpu] (==2.0.57)",
+    "pynanoinstantmeshes (==0.0.3)",
+    "gpytoolbox (==0.2.0)",
+    "setuptools (==69.5.1)",
+    "wheel (>=0.47.0,<0.48.0)",
+    "texture-baker @ file:///home/yikeda/work/3d-ai-research/projects/stable-fast-3d/texture_baker",
+    "uv-unwrapper @ file:///home/yikeda/work/3d-ai-research/projects/stable-fast-3d/uv_unwrapper"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[[tool.poetry.source]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+priority = "explicit"
+
+
+[tool.poetry.dependencies]
+torch = {source = "pytorch-cu124"}
+torchvision = {source = "pytorch-cu124"}
+texture-baker = {develop = true}
+uv-unwrapper = {develop = true}
